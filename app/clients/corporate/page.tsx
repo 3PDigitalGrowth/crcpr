@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -81,8 +79,6 @@ export default function CorporateClientsPage() {
         eyebrow="Corporate"
         title="Corporate communications and reputation counsel"
         description="Direct, personal counsel for owners, directors, and executives. You work with experienced advisers who understand board scrutiny, market sensitivity, and stakeholder risk."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <Section tone="base" className="py-11 md:py-14">
@@ -140,26 +136,11 @@ export default function CorporateClientsPage() {
         </Container>
       </Section>
 
-      <LeadMagnetBanner magnet="crisisReadinessChecklist" variant="light" />
-
       <PageProofStrip
         copyId={P}
         variant="navy"
         title="Corporate clients need communications advice that understands governance pressure, not just publicity."
         items={[...proofItems]}
-      />
-
-      <InlineEnquirySection
-        copyId={P}
-        eyebrow="Typical situations"
-        title="Need corporate communications advice?"
-        body="We are often engaged when the stakes are commercial as well as reputational: a leadership transition, a sensitive market-facing announcement, investor or stakeholder concern building behind the scenes, or a legal and communications issue colliding at the same time. In those environments, speed matters, but so does judgement."
-        bullets={[
-          "Leadership transitions and board-facing moments",
-          "Sensitive market, investor, and stakeholder announcements",
-          "Reputation, legal, and communications issues colliding at once",
-        ]}
-        defaultMessage="We need corporate communications advice on a sensitive matter."
       />
 
       <FAQSection

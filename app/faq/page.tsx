@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -41,8 +40,6 @@ export default function FAQPage() {
         eyebrow="FAQ"
         title="Frequently asked questions."
         description="Straight answers about how CRC Public Relations works, what kind of organisations we support, and what to expect when you get in touch."
-        ctaLabel="Contact CRC Public Relations"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -116,19 +113,6 @@ export default function FAQPage() {
       </Section>
 
       <FAQSection copyId="faq" titleText="Frequently asked questions" />
-
-      <InlineEnquirySection
-        copyId="faq"
-        title="Still deciding whether CRC Public Relations is the right fit?"
-        body="If your question is specific, sensitive, or difficult to reduce to a general FAQ, the best next step is a direct conversation with an experienced adviser."
-        bullets={[
-          "Clarify whether your matter is a fit for CRC Public Relations",
-          "Discuss the right starting point before pressure grows",
-          "Get an experienced view on the most sensible next step",
-        ]}
-        defaultMessage="We have a specific question about whether CRC Public Relations is the right fit for our situation."
-        variant="white"
-      />
 
       <PageClosingCTA
         copyId="faq"

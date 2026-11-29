@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -102,8 +100,6 @@ export default function MediaTrainingPage() {
         eyebrow="Media training"
         title="Media training from people who have sat on the other side of the camera."
         description="Spokesperson training, hostile interview preparation, and on-camera coaching delivered by former television and radio journalists with decades of broadcast experience."
-        ctaLabel="Book a media training session"
-        ctaHref="/contact"
       />
 
       <PageProofStrip copyId={P}
@@ -223,14 +219,6 @@ export default function MediaTrainingPage() {
         </Container>
       </Section>
 
-      {/* CRC's approved resources (Lyall, 5 May 2026) have no media interview guide: offer the 5 steps guide with its approved wording. */}
-      <LeadMagnetBanner
-        magnet="publicVoiceSteps"
-        variant="light"
-        title="Are you ready to raise your public profile and be the trusted voice of authority for your area of expertise?"
-        description="Download the CRC Public Relations '5 steps to becoming a trusted public voice', and drive new clients and staff through the credibility this brings. Applies to companies, non-profits, governments, professional services firms, schools and associations."
-      />
-
       {/* ---------- TRAINING PROGRAMMES ---------- */}
       <Section tone="base" className="py-11 md:py-14">
         <Container>
@@ -342,18 +330,6 @@ export default function MediaTrainingPage() {
           </ul>
         </Container>
       </Section>
-
-      <InlineEnquirySection copyId={P}
-        title="Planning a training session for your executives or spokespersons?"
-        body="We run one-to-one, small-group, crisis-specific, and board-level media training for organisations that want stronger performance before the next difficult interview."
-        bullets={[
-          "Executive, spokesperson, and board-level media training",
-          "Hostile interview rehearsal and crisis scenario preparation",
-          "Sessions tailored to your organisation, not generic examples",
-        ]}
-        defaultMessage="We are interested in a media training session for our executives or spokespersons."
-        variant="white"
-      />
 
       <FAQSection copyId={P}
         items={faqs}

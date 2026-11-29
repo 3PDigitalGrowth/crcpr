@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { MediaReachSnapshot } from "@/components/shared/MediaReachSnapshot";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { Reveal } from "@/components/altkit/motion";
@@ -124,8 +122,6 @@ export default function MediaStrategyPage() {
         eyebrow="Media strategy"
         title="A trusted media presence doesn't happen by accident."
         description="We help you build a strong public presence that positions you as the trusted voice in your sector. You work directly with advisers who not only understand how the media works, but how media coverage supports - or in some cases doesn't support - your overall objectives."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
         proofStrip={{
           eyebrow: "Why CRC Public Relations",
           title: "Being quoted is not the goal. Being trusted is.",
@@ -227,14 +223,6 @@ export default function MediaStrategyPage() {
           </aside>
         </Container>
       </Section>
-
-      <LeadMagnetBanner
-        magnet="publicVoiceSteps"
-        variant="light"
-        title="Are you ready to raise your public profile and be the trusted voice of authority for your area of expertise?"
-        description="Download the CRC Public Relations '5 steps to becoming a trusted public voice', and drive new clients and staff through the credibility this brings. Applies to companies, non-profits, governments, professional services firms, schools and associations."
-        highlights={[]}
-      />
 
       {/* ---------- AN EFFECTIVE STRATEGY ---------- */}
       <Section tone="deep" className="py-11 md:py-14">
@@ -416,18 +404,6 @@ export default function MediaStrategyPage() {
           </Reveal>
         </Container>
       </Section>
-
-      <InlineEnquirySection copyId={P}
-        title="Need a sharper media strategy?"
-        body="If your organisation wants stronger editorial positioning, better spokesperson preparedness, or more deliberate thought leadership, CRC Public Relations can help design the strategy behind it."
-        bullets={[
-          "Media strategy and editorial positioning",
-          "Journalist relationship and spokesperson planning",
-          "Thought leadership and commentary programmes",
-        ]}
-        defaultMessage="We would like advice on our media strategy and spokesperson positioning."
-        variant="white"
-      />
 
       <FAQSection copyId={P}
         items={faqs}

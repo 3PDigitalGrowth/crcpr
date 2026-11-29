@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
-import { CapabilityDownload } from "@/components/shared/CapabilityDownload";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -113,8 +110,6 @@ export default function ServicesPage() {
         eyebrow="Full service offering"
         title="Corporate communications and PR services."
         description="We provide specialist counsel across the full spectrum of corporate communications. Every engagement is led by experienced advisers who work directly with you, not through an account management layer."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       {/* ---------- THE SERVICES ---------- */}
@@ -207,30 +202,6 @@ export default function ServicesPage() {
               ))}
             </div>
           </aside>
-        </Container>
-      </Section>
-
-      <LeadMagnetBanner
-        magnet="reputationAssessment"
-        title="Want a clearer view of where your organisation is exposed?"
-        description="Start with the CRC Public Relations Reputation Vulnerability Assessment. It gives leadership a fast view of media, stakeholder, governance, crisis, and digital exposure so the next decision is based on evidence rather than instinct."
-      />
-
-      <InlineEnquirySection copyId="services"
-        title="Not sure which service is the right starting point?"
-        body="That is common. Many clients come to CRC Public Relations with a situation rather than a neatly labelled service category. We can help identify the right starting point and the right next step."
-        bullets={[
-          "Sensitive matters needing experienced communications judgement",
-          "Preparation before a major announcement or issue escalates",
-          "Reputation, media, crisis, and stakeholder communication advice",
-        ]}
-        defaultMessage="We would like advice on which CRC Public Relations service is the right starting point for our situation."
-        variant="white"
-      />
-
-      <Section tone="base" className="py-11 md:py-14">
-        <Container>
-          <CapabilityDownload />
         </Container>
       </Section>
 

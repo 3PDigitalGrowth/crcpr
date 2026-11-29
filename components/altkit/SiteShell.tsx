@@ -4,13 +4,13 @@ import { CONCEPTS } from "./concepts";
 import { fontClasses } from "./fonts";
 import { Header } from "./chrome";
 import { Footer } from "./Footer";
-import { StickyCta } from "./StickyCta";
 
 /**
  * Chrome for the live site. Client approval, 17 Nov 2026: "Please create the
  * whole site in this version (white option)", so every public page renders
  * inside the Chambers (alt2) frame, fixed to the white background, with no
- * review-only background switch.
+ * review-only background switch. No pinned contact bar on phones (Lyall,
+ * 29 Nov 2026: contact buttons across pages are overkill).
  */
 export function SiteShell({ children }: { children: ReactNode }) {
   const base = CONCEPTS.site.base;
@@ -27,7 +27,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <Header base={base} />
         <main>{children}</main>
         <Footer base={base} />
-        <StickyCta />
       </div>
     </div>
   );

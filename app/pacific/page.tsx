@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
+import { PageResource } from "@/components/shared/PageResource";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import {
   PacificCaseStudies,
@@ -170,8 +170,6 @@ export default function PacificPage() {
         eyebrow="Pacific advisory"
         title="The Pacific region demands communications expertise that most public relations firms don't have."
         description="We are the only Australian corporate PR firm with deep, sustained expertise across Pacific Island nations, assisting Pacific governments and companies to communicate effectively within their nation and internationally."
-        ctaLabel="Work with us in the Pacific"
-        ctaHref="/contact"
       />
 
       <PageProofStrip copyId="pacific"
@@ -373,18 +371,6 @@ export default function PacificPage() {
         </Container>
       </Section>
 
-      <InlineEnquirySection copyId="pacific"
-        title="Need communications advice for a Pacific matter?"
-        body="We work with Pacific governments, regional organisations, NGOs, development partners, and Australian organisations operating in the region. If the matter is culturally or politically sensitive, early advice matters."
-        bullets={[
-          "Pacific government and donor-facing communications support",
-          "Cross-cultural stakeholder engagement planning",
-          "Crisis and issue advice for region-specific matters",
-        ]}
-        defaultMessage="We need Pacific communications or stakeholder engagement advice."
-        variant="white"
-      />
-
       {/* ---------- TRADE, DEVELOPMENT, DAILY LIFE ---------- */}
       <Section tone="base" className="pb-11 md:pb-14">
         <Container className="grid gap-5 lg:grid-cols-[1fr,1fr] lg:items-end lg:gap-14">
@@ -520,6 +506,9 @@ export default function PacificPage() {
         titleText="Common questions about Pacific advisory work"
         expandable={false}
       />
+
+      {/* One resource, at the end (Lyall, 29 Nov 2026). No Pacific guide has been supplied yet, so this is CRC's approved 10 point checklist. */}
+      <PageResource magnet="corpCommsChecklist" />
 
       <PageClosingCTA copyId="pacific"
         title="Working in the Pacific? Talk to the firm that genuinely knows the region."

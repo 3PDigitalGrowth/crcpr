@@ -13,6 +13,7 @@ import { Reveal } from "../motion";
 import { PostCard } from "../PostCard";
 import { BlueRule, Container, Eyebrow, GhostWord, H2, Section } from "../primitives";
 import { ResourceCard } from "../ResourceCard";
+import { PageResource } from "@/components/shared/PageResource";
 
 /* Copy is carried over verbatim from /services/crisis-communications. */
 
@@ -130,6 +131,10 @@ export function CrisisPage({ id }: { id: ConceptId }) {
   // Live site: a media photo from CRC's past work, not another photo of Lyall
   // (Lyall, 18 Nov 2026). The concept pages keep the version they were shown with.
   const site = id === "site";
+  // Lyall, 29 Nov 2026: someone with a crisis wants to reach us, not collect things. On the
+  // live site the page keeps the call line at the top, one checklist near the end, and the
+  // confidential enquiry form as its closing block. The hero button, the second call box
+  // and the closing panel are gone. The concept pages keep the version they were shown with.
   // "The first 15 minutes" body copy: beside the heading on the review concepts, under it on the live site.
   const firstFifteenBody = (
     <div className="space-y-5 text-base leading-relaxed text-muted">
@@ -141,6 +146,40 @@ export function CrisisPage({ id }: { id: ConceptId }) {
       </p>
       <p>We help prepare you to be crisis-ready.</p>
     </div>
+  );
+  const enquiry = (
+    <Section tone="base" className="py-16 md:py-24" ariaLabel="Confidential enquiry">
+      <div className="orb -right-40 top-10 h-[36rem] w-[36rem]" aria-hidden />
+      <Container className="grid gap-10 lg:grid-cols-[0.85fr,1.15fr] lg:gap-14">
+        <div>
+          <Eyebrow>Confidential enquiry</Eyebrow>
+          <H2 className="mt-4">Need crisis communications support or preparedness advice?</H2>
+          <p className="mt-5 text-base leading-relaxed text-muted">
+            Use this form for confidential advice on crisis planning, simulation exercises, spokesperson preparation, or
+            post-crisis recovery. If the matter is already active, call us immediately instead.
+          </p>
+          <ul className="mt-7 space-y-3">
+            {[
+              "Crisis plans, simulation exercises, and spokesperson preparation",
+              "Support for active incidents and board-facing matters",
+              "Post-crisis recovery and stakeholder trust rebuilding",
+            ].map((b) => (
+              <li key={b} className="flex items-start gap-3 text-[15px]">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
+                {b}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="glass-strong kit-r p-6 md:p-8">
+          <EnquiryForm
+            defaultMessage="We need confidential crisis communications advice."
+            submitLabel="Send confidential enquiry"
+            disclaimer="Confidential and reviewed by a crisis adviser."
+          />
+        </div>
+      </Container>
+    </Section>
   );
   const aside = PAGE_HERO_ASIDES.crisisTrust;
   const readingFor = getA1Posts(CONCEPTS[id].base)
@@ -170,15 +209,17 @@ export function CrisisPage({ id }: { id: ConceptId }) {
               24/7 crisis response, crisis communications planning, and simulation exercises. When you need experienced
               counsel, we are available immediately.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Link href="/contact" className="btn btn-primary">
-                Book a consultation
-              </Link>
-              <a href={siteConfig.phone.href} className="flex items-center gap-2 text-sm font-semibold">
-                <Phone className="h-4 w-4 text-accent" aria-hidden />
-                Or call {siteConfig.phone.display}
-              </a>
-            </div>
+            {site ? null : (
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Link href="/contact" className="btn btn-primary">
+                  Book a consultation
+                </Link>
+                <a href={siteConfig.phone.href} className="flex items-center gap-2 text-sm font-semibold">
+                  <Phone className="h-4 w-4 text-accent" aria-hidden />
+                  Or call {siteConfig.phone.display}
+                </a>
+              </div>
+            )}
           </Reveal>
 
           <Reveal delay={0.1} className="relative">
@@ -323,39 +364,8 @@ export function CrisisPage({ id }: { id: ConceptId }) {
         </Container>
       </Section>
 
-      {/* ---------- CONFIDENTIAL ENQUIRY ---------- */}
-      <Section tone="base" className="py-16 md:py-24" ariaLabel="Confidential enquiry">
-        <div className="orb -right-40 top-10 h-[36rem] w-[36rem]" aria-hidden />
-        <Container className="grid gap-10 lg:grid-cols-[0.85fr,1.15fr] lg:gap-14">
-          <div>
-            <Eyebrow>Confidential enquiry</Eyebrow>
-            <H2 className="mt-4">Need crisis communications support or preparedness advice?</H2>
-            <p className="mt-5 text-base leading-relaxed text-muted">
-              Use this form for confidential advice on crisis planning, simulation exercises, spokesperson preparation, or
-              post-crisis recovery. If the matter is already active, call us immediately instead.
-            </p>
-            <ul className="mt-7 space-y-3">
-              {[
-                "Crisis plans, simulation exercises, and spokesperson preparation",
-                "Support for active incidents and board-facing matters",
-                "Post-crisis recovery and stakeholder trust rebuilding",
-              ].map((b) => (
-                <li key={b} className="flex items-start gap-3 text-[15px]">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden />
-                  {b}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="glass-strong kit-r p-6 md:p-8">
-            <EnquiryForm
-              defaultMessage="We need confidential crisis communications advice."
-              submitLabel="Send confidential enquiry"
-              disclaimer="Confidential and reviewed by a crisis adviser."
-            />
-          </div>
-        </Container>
-      </Section>
+      {/* ---------- CONFIDENTIAL ENQUIRY (mid-page on the concepts, last on the live site) ---------- */}
+      {site ? null : enquiry}
 
       {/* ---------- WHAT TO EXPECT ---------- */}
       <Section tone="deep" className="py-16 md:py-24">
@@ -395,7 +405,7 @@ export function CrisisPage({ id }: { id: ConceptId }) {
             ))}
           </div>
 
-          {/* Live site: full width, text left and the call button right (centred and narrow, it sat alone in white space). */}
+          {site ? null : (
           <div
             className={`glass kit-r mt-14 border-2 !border-[#1c74bc] p-7 md:p-8 ${
               site ? "flex flex-col gap-6 md:flex-row md:items-center md:justify-between" : "mx-auto max-w-2xl text-center"
@@ -416,10 +426,12 @@ export function CrisisPage({ id }: { id: ConceptId }) {
               Call {siteConfig.phone.display} now
             </a>
           </div>
+          )}
         </Container>
       </Section>
 
-      {/* ---------- CHECKLIST ---------- */}
+      {/* ---------- CHECKLIST (concepts) ---------- */}
+      {site ? null : (
       <Section tone="deep" className="py-16 md:py-20">
         <div className="orb -left-40 top-0 h-[36rem] w-[36rem]" aria-hidden />
         <Container className="grid items-stretch gap-5 lg:grid-cols-[1.35fr,0.65fr]">
@@ -436,6 +448,7 @@ export function CrisisPage({ id }: { id: ConceptId }) {
           </ul>
         </Container>
       </Section>
+      )}
 
       {/* ---------- FAQ + READING ---------- */}
       <Section tone="base" className="py-16 md:py-24">
@@ -465,12 +478,18 @@ export function CrisisPage({ id }: { id: ConceptId }) {
         </Container>
       </Section>
 
+      {site ? (
+        <>
+          <PageResource magnet="crisisReadinessChecklist" />
+          {enquiry}
+        </>
+      ) : (
       <ClosingCTA
-        site={id === "site"}
         title="Preparation now is worth far more than an ad hoc response later."
         body="A tested crisis communications capability costs a fraction of a poorly handled incident. If your organisation needs a plan, crisis simulation, or requires other support before the next high-pressure event, talk to us."
         primaryLabel="Book a crisis preparedness consultation"
       />
+      )}
     </>
   );
 }

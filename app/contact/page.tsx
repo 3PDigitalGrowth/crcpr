@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { ContactFormSection } from "@/components/contact/ContactFormSection";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
 import { PHOTOS } from "@/components/altkit/data";
@@ -28,8 +27,6 @@ export default function ContactPage({
         eyebrow="Contact us"
         title="Let's discuss your needs."
         description="Every conversation with CRC Public Relations begins with listening. Tell us about your situation and we will respond promptly."
-        ctaLabel="Urgent crisis support"
-        ctaHref="/services/crisis-communications"
         photo={{ src: PHOTOS.officeLounge, alt: "The CRC Public Relations office" }}
       />
 
@@ -134,13 +131,6 @@ export default function ContactPage({
 
       <FAQSection copyId="contact" />
 
-      <PageClosingCTA
-        copyId="contact"
-        title="If the matter is sensitive, start the conversation now."
-        body="We work best when leadership engages early enough for the response to be shaped properly. If the issue is already active, call first. If it is emerging, send a message and we will respond promptly."
-        primaryLabel="Urgent crisis support"
-        primaryHref="/services/crisis-communications"
-      />
     </>
   );
 }

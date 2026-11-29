@@ -10,6 +10,8 @@ import { ResourceCard } from "../ResourceCard";
 /** Insights hub, shared by every concept. One photograph (the lead article). */
 export function InsightsHub({ id }: { id: ConceptId }) {
   const posts = getA1Posts(CONCEPTS[id].base);
+  // Live site (Lyall, 29 Nov 2026): downloads sit on five named pages only, so no resources shelf here.
+  const site = id === "site";
 
   return (
     <>
@@ -41,17 +43,19 @@ export function InsightsHub({ id }: { id: ConceptId }) {
         </Container>
       </Section>
 
-      <Section tone="deep" className="py-16 md:py-20" ariaLabel="Resources">
-        <div className="orb -left-40 -top-40 h-[34rem] w-[34rem]" aria-hidden />
-        <Container>
-          <H2>Resources</H2>
-          <div className="mt-10 grid gap-5 lg:grid-cols-[1.4fr,1fr,1fr]">
-            <ResourceCard magnet="crisisReadinessChecklist" featured />
-            <ResourceCard magnet="corpCommsChecklist" />
-            <ResourceCard magnet="publicVoiceSteps" />
-          </div>
-        </Container>
-      </Section>
+      {site ? null : (
+        <Section tone="deep" className="py-16 md:py-20" ariaLabel="Resources">
+          <div className="orb -left-40 -top-40 h-[34rem] w-[34rem]" aria-hidden />
+          <Container>
+            <H2>Resources</H2>
+            <div className="mt-10 grid gap-5 lg:grid-cols-[1.4fr,1fr,1fr]">
+              <ResourceCard magnet="crisisReadinessChecklist" featured />
+              <ResourceCard magnet="corpCommsChecklist" />
+              <ResourceCard magnet="publicVoiceSteps" />
+            </div>
+          </Container>
+        </Section>
+      )}
 
       <Section tone="base" className="py-12 md:py-14">
         <Container>

@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { MT, T } from "@/components/editable";
 import { Container, Eyebrow } from "@/components/altkit/primitives";
@@ -26,8 +24,6 @@ export interface PageHeroProps {
   eyebrow?: string;
   title: string;
   description?: string;
-  ctaLabel?: string;
-  ctaHref?: string;
   /**
    * Kept for call-site compatibility. The Chambers design does not run
    * full-bleed hero imagery or video (Lyall, 1 Nov 2026: far fewer photos,
@@ -50,13 +46,15 @@ export interface PageHeroProps {
   copyId?: string;
 }
 
-/** Chambers page hero: eyebrow, capitals headline, a quiet aside card, hairline proof ledger. */
+/**
+ * Chambers page hero: eyebrow, capitals headline, a quiet aside card, hairline proof ledger.
+ * No button and no phone line (Lyall, 29 Nov 2026: contact sits in the menu bar
+ * and once at the foot of the page, nowhere else).
+ */
 export function PageHero({
   eyebrow,
   title,
   description,
-  ctaLabel,
-  ctaHref,
   photo,
   asidePreset = "seniorAccess",
   asideHighlight,
@@ -92,17 +90,6 @@ export function PageHero({
                     </p>
                   ))
               : null}
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              {ctaLabel && ctaHref ? (
-                <Link href={ctaHref} className="btn btn-primary">
-                  <MT id={cid("hero.ctaLabel")}>{ctaLabel}</MT>
-                </Link>
-              ) : null}
-              <a href={siteConfig.phone.href} className="flex items-center gap-2 text-sm font-semibold">
-                <Phone className="h-4 w-4 text-accent" aria-hidden />
-                Or call {siteConfig.phone.display}
-              </a>
-            </div>
           </div>
 
           <aside className="kit-r border border-line p-5 md:p-6">

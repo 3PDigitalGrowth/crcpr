@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -109,8 +107,6 @@ export default function CorporateCommunicationsPage() {
         eyebrow="Corporate communications"
         title="Corporate communications that build trust and protect value."
         description="As partners in your success, we work directly with your leadership team to ensure every message, whether to important stakeholders – internal and external – or media, is precise, credible, and effective. You deal with experienced advisers, not account managers."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -238,19 +234,6 @@ export default function CorporateCommunicationsPage() {
           </Reveal>
         </Container>
       </Section>
-
-      <LeadMagnetBanner
-        magnet="corpCommsChecklist"
-        variant="dark"
-        title="Is your organisation's communications strategy ready for scrutiny?"
-        description="Download the CRC Public Relations 10 point communications checklist. This provides you with 10 key areas that together ensure your communication isn't random, but is strategically planned with the aim of building ongoing trust with your stakeholders. Applies to companies, non-profits, governments, professional services firms, schools and associations."
-        highlights={[
-          "10 strategic communication checkpoints",
-          "Useful for boards, executives, and comms leaders",
-          "Built to surface trust and reputation gaps",
-        ]}
-        whatYouGetBody="A 10 point checklist that helps your team identify whether your communications strategy is strategically planned to build ongoing stakeholder trust, or leaving you exposed."
-      />
 
       {/* ---------- IN PRACTICE ---------- */}
       <Section tone="base" className="py-11 md:py-14">
@@ -380,18 +363,6 @@ export default function CorporateCommunicationsPage() {
           </div>
         </Container>
       </Section>
-
-      <InlineEnquirySection
-        copyId={P}
-        title="Need communications counsel on a sensitive matter?"
-        body="Use this form if you are preparing a significant announcement, managing a board or stakeholder issue, or want an experienced external adviser to review your communications posture before the pressure arrives."
-        bullets={[
-          "Executive and board communication support",
-          "Stakeholder engagement planning and message discipline",
-          "Sensitive media and internal communication advice",
-        ]}
-        defaultMessage="We need corporate communications support for an upcoming matter."
-      />
 
       <FAQSection
         copyId={P}

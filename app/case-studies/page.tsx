@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { CaseStudies } from "@/components/shared/CaseStudies";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
 import { MediaReachSnapshot } from "@/components/shared/MediaReachSnapshot";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
@@ -26,8 +25,6 @@ export default function CaseStudiesPage() {
         eyebrow="Client outcomes"
         title="Results when the needs are great and the stakes are high."
         description="Four successful outcomes that show the kind of strategic work we do when policy, reputation, and stakeholder pressure converge."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -140,19 +137,6 @@ export default function CaseStudiesPage() {
           <CaseStudies />
         </Container>
       </Section>
-
-      <InlineEnquirySection
-        copyId="case-studies"
-        title="Need counsel on a matter where the outcome genuinely matters?"
-        body="Whatever your communications need, sensitive issue, or stakeholder engagement challenge with real consequences, we can help shape the result."
-        bullets={[
-          "Strategic communication for high-stakes matters",
-          "Experienced advice before or during scrutiny",
-          "Clear next-step recommendations from experienced advisers",
-        ]}
-        defaultMessage="We would like to discuss a high-stakes communications matter with CRC Public Relations."
-        variant="white"
-      />
 
       <PageClosingCTA
         copyId="case-studies"

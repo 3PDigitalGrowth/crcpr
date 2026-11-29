@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
+import { PageResource } from "@/components/shared/PageResource";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
 import { Container, Eyebrow, H2, Section } from "@/components/altkit/primitives";
@@ -204,8 +203,6 @@ export default function IndustryAssociationsPage() {
         eyebrow="Industry associations"
         title="Industry and professional association communications have specific needs and objectives"
         description="Specialist counsel for peak bodies, industry and professional associations across Australia, that positions you as the voice of authority, elevates your advocacy, and builds stakeholder and member trust."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
         asideHighlight={{
           title: "Proven results",
           body: "Documented, impacting and consistent results achieved for national and state associations across many sectors.",
@@ -292,19 +289,6 @@ export default function IndustryAssociationsPage() {
           </div>
         </Container>
       </Section>
-
-      <LeadMagnetBanner
-        magnet="associationsPRChecklist"
-        eyebrow="Free resource"
-        title="Elevate your voice and build trust"
-        description="Is your industry or professional association communicating in a way that builds member trust, supports your advocacy, and builds trust with stakeholders including government and regulators? Are you the voice the media seeks out for regular expert commentary? This checklist is created from 15+ years of association experience and is a great place to start."
-        highlights={[
-          "Built from 15+ years of association advisory work",
-          "Covers member trust, advocacy, and media authority",
-          "We'll send it the moment it is published",
-        ]}
-        whatYouGetBody="A practical PR and communications strategy checklist for industry and professional associations. Sign up now and we'll email it the moment it goes live."
-      />
 
       {/* ---------- SECTORS ---------- */}
       <Section tone="base" className="py-11 md:py-14">
@@ -415,24 +399,15 @@ export default function IndustryAssociationsPage() {
         </Container>
       </Section>
 
-      {/* Enquiry block reused verbatim from /clients (no new copy): the page had no form. */}
-      <InlineEnquirySection
-        title="Need advice tailored to your sector?"
-        body="If your situation is shaped by sector-specific governance, stakeholder, or community pressures, we can help you work out the right starting point and the right communication approach."
-        bullets={[
-          "Sector-aware message and stakeholder strategy",
-          "Direct counsel for high-stakes matters",
-          "Help identifying the right service and first move",
-        ]}
-        defaultMessage="We would like sector-specific communications advice."
-      />
-
       <FAQSection
         copyId={P}
         items={faqs}
         titleText="Common questions from association and peak-body leaders"
         expandable={false}
       />
+
+      {/* One resource, at the end (Lyall, 29 Nov 2026). The associations checklist has no PDF yet, so this is CRC's approved 10 point checklist, whose wording covers associations. */}
+      <PageResource magnet="corpCommsChecklist" />
 
       <PageClosingCTA
         copyId={P}

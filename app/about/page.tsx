@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { CapabilityDownload } from "@/components/shared/CapabilityDownload";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PortraitPlaceholder } from "@/components/shared/PortraitPlaceholder";
 import { Reveal } from "@/components/altkit/motion";
@@ -107,15 +103,6 @@ export default function AboutPage() {
                   Pacific, and internationally.
                 </T>
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Link href="/contact" className="btn btn-primary">
-                  <T id="about.t4">Book a consultation</T>
-                </Link>
-                <a href={siteConfig.phone.href} className="flex items-center gap-2 text-sm font-semibold">
-                  <Phone className="h-4 w-4 text-accent" aria-hidden />
-                  Or call {siteConfig.phone.display}
-                </a>
-              </div>
             </div>
 
             <aside className="kit-r border border-line p-5 md:p-6">
@@ -306,25 +293,6 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-        </Container>
-      </Section>
-
-      <InlineEnquirySection
-        copyId="about"
-        title="Start a direct conversation"
-        body="If your situation is sensitive or high-stakes, the first step is a short, confidential conversation. You will speak with an experienced adviser."
-        bullets={[
-          "Direct access to experienced advisers",
-          "Support across corporate, crisis, reputation, and stakeholder matters",
-          "Confidential review of the situation before recommending a next step",
-        ]}
-        defaultMessage="We would like to speak directly with CRC Public Relations about a sensitive communications matter."
-        variant="white"
-      />
-
-      <Section tone="base" className="pb-11 md:pb-14">
-        <Container>
-          <CapabilityDownload />
         </Container>
       </Section>
 

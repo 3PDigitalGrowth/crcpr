@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -80,8 +78,6 @@ export default function GovernmentClientsPage() {
         eyebrow="Government"
         title="Government communications and stakeholder engagement"
         description="We work directly with department heads, agency leaders, and public sector leaders who need experienced communications counsel that understands the unique pressures of government."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <Section tone="base" className="py-11 md:py-14">
@@ -144,26 +140,11 @@ export default function GovernmentClientsPage() {
         </Container>
       </Section>
 
-      <LeadMagnetBanner magnet="crisisReadinessChecklist" variant="light" />
-
       <PageProofStrip
         copyId={P}
         variant="navy"
         title="Government communications succeeds when authority, process, and public confidence remain aligned."
         items={[...proofItems]}
-      />
-
-      <InlineEnquirySection
-        copyId={P}
-        eyebrow="Where it gets difficult"
-        title="Need strategic communications support for a public sector matter?"
-        body="Complexity rarely comes from the announcement itself. It comes from the number of interested audiences around it: ministers, agency leadership, delivery partners, local communities, media, and staff. The challenge is keeping the message accurate, coordinated, and defensible across all of them without losing pace."
-        bullets={[
-          "Public sector stakeholder engagement and narrative planning",
-          "Issue, crisis, and programme communications advice",
-          "Senior support for sensitive ministerial, community, and media-facing matters",
-        ]}
-        defaultMessage="We need government or public sector communications advice on a current matter."
       />
 
       <FAQSection

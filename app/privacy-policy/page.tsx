@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
-import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { Container, Section } from "@/components/altkit/primitives";
 import { siteConfig } from "@/config/site";
 import { T } from "@/components/editable";
@@ -18,8 +17,6 @@ export default function PrivacyPolicyPage() {
         eyebrow="Legal"
         title="Privacy Policy"
         description="How CRC Public Relations collects, uses, and protects personal information in connection with this website and our professional services."
-        ctaLabel="Contact CRC Public Relations"
-        ctaHref="/contact"
       />
 
 
@@ -154,11 +151,6 @@ export default function PrivacyPolicyPage() {
         </Container>
       </Section>
 
-      <PageClosingCTA copyId="privacy-policy"
-        title="Need clarification on privacy or data handling?"
-        body="If you have a privacy question, access request, or concern about how information is handled, contact us directly and we will point you to the right next step."
-        primaryLabel="Contact CRC Public Relations"
-      />
     </>
   );
 }

@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { PageHero } from "@/components/layout/PageHero";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
-import { MyPRPartnerCTA } from "@/components/shared/MyPRPartnerCTA";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { PortraitPlaceholder } from "@/components/shared/PortraitPlaceholder";
@@ -43,8 +40,6 @@ export default function LyallMercerPage() {
         eyebrow="co-founder & principal adviser"
         title="Lyall Mercer"
         description="Co-founder of CRC Public Relations. Former journalist and trusted crisis adviser to leaders facing scrutiny, pressure, and reputational risk."
-        ctaLabel="Work with Lyall"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -185,13 +180,6 @@ export default function LyallMercerPage() {
         </Container>
       </Section>
 
-      <LeadMagnetBanner
-        magnet="publicVoiceSteps"
-        variant="light"
-        title="Are you ready to raise your public profile and be the trusted voice of authority for your area of expertise?"
-        description="Download the CRC Public Relations '5 steps to becoming a trusted public voice', and drive new clients and staff through the credibility this brings. Applies to companies, non-profits, governments, professional services firms, schools and associations."
-      />
-
       {/* ---------- AREAS OF EXPERTISE ---------- */}
       <Section tone="base" className="py-11 md:py-14">
         <Container>
@@ -264,30 +252,9 @@ export default function LyallMercerPage() {
                 className="lg:h-full lg:min-h-[18rem]"
               />
             </Reveal>
-          </div>
-          {/* Full width below the two columns: under the photo it left a gap beside the text. */}
-          <MyPRPartnerCTA
-            title="Need training, workshops, or practical communications development?"
-            description="My PR Partner is CRC Public Relations' training platform for communications practitioners, spokesperson development, crisis workshops, and practical support between major advisory engagements."
-            buttonLabel="Explore My PR Partner"
-            wide
-            className="mt-10"
-          />
+          </div>
         </Container>
       </Section>
-
-      <InlineEnquirySection
-        copyId="about-lyall-mercer"
-        title="Need Lyall's advice on a high-stakes matter?"
-        body="Use this form for confidential advisory, speaking, commentary, or specialist crisis and reputation enquiries involving Lyall Mercer."
-        bullets={[
-          "Crisis and reputation advisory enquiries",
-          "Speaking, media, and expert commentary requests",
-          "Senior counsel for leaders under pressure",
-        ]}
-        defaultMessage="We would like to discuss advisory or speaking work with Lyall Mercer."
-        variant="white"
-      />
 
       <PageClosingCTA
         copyId="about-lyall-mercer"

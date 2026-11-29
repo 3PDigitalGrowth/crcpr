@@ -25,10 +25,8 @@ export type ArticleBlock =
   | { kind: "p"; text: string }
   /** One or more paragraphs of direct speech that run on from each other. */
   | { kind: "quote"; paras: string[] }
-  /** The quote the page sets large. `tail` is the rest of the same paragraph. */
-  | { kind: "peak"; quote: string; tail: string }
-  /** CRC's download offer. Not part of the article. */
-  | { kind: "offer" };
+  /** A quote and the rest of its paragraph. The page runs them together as one plain paragraph. */
+  | { kind: "peak"; quote: string; tail: string };
 
 export const APIBC_ARTICLE: ArticleBlock[] = [
   {
@@ -81,7 +79,6 @@ export const APIBC_ARTICLE: ArticleBlock[] = [
       '"A communications plan is essential and must consider local culture, key stakeholders, proactive messaging, issues management and crisis communications planning."',
     ],
   },
-  { kind: "offer" },
   {
     kind: "p",
     text: "CRC Public Relations has also trained Pacific journalists and government media departments and assisted Pacific governments in communicating more effectively with their citizens.",
@@ -94,10 +91,14 @@ export const APIBC_ARTICLE: ArticleBlock[] = [
   },
 ];
 
-/** The original's closing line, which links to CRC's Pacific page. */
+/**
+ * Closing line. The original pointed readers to crcpr.com.au/pacific. Lyall, 26 Nov 2026:
+ * readers are already on the site, so point them at the contact page instead (same wording
+ * as the WordPress version of this page).
+ */
 export const APIBC_CLOSING = {
-  before: "More information about CRC Public Relations and its Pacific work is available at ",
-  label: "https://crcpr.com.au/pacific",
-  href: "/pacific",
+  before: "If you'd like more information, please ",
+  label: "contact us",
+  href: "/contact",
   after: ".",
 } as const;

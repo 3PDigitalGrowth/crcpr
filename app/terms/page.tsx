@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { PageHero } from "@/components/layout/PageHero";
-import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { Container, Section } from "@/components/altkit/primitives";
 import { siteConfig } from "@/config/site";
 import { T } from "@/components/editable";
@@ -18,8 +17,6 @@ export default function TermsPage() {
         eyebrow="Legal"
         title="Terms of Use"
         description="The terms that govern use of the CRC Public Relations website, including content use, acceptable use, liability, and contact pathways."
-        ctaLabel="Contact CRC Public Relations"
-        ctaHref="/contact"
       />
 
 
@@ -167,11 +164,6 @@ export default function TermsPage() {
         </Container>
       </Section>
 
-      <PageClosingCTA copyId="terms"
-        title="Need clarification on these terms?"
-        body="If you have a question about how these terms apply to your use of the site or a potential engagement, contact us directly and we will clarify the appropriate position."
-        primaryLabel="Contact CRC Public Relations"
-      />
     </>
   );
 }

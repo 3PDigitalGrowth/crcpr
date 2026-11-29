@@ -3,10 +3,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
-import { ReputationAssessment } from "@/components/shared/ReputationAssessment";
 import { Reveal } from "@/components/altkit/motion";
 import { Container, Eyebrow, H2, Section } from "@/components/altkit/primitives";
 import { T } from "@/components/editable";
@@ -130,8 +128,6 @@ export default function ReputationManagementPage() {
         description={`"It takes 20 years to build a reputation and five minutes to ruin it. If you think about that, you'll do things differently" - Warren Buffett.
 
 Your reputation is at the core of our communications strategies. This includes understanding and identifying your vulnerabilities, evaluating potential ramifications of messaging, and responding effectively when your reputation comes under pressure.`}
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -230,80 +226,6 @@ Your reputation is at the core of our communications strategies. This includes u
         </Container>
       </Section>
 
-      {/* ---------- ASSESSMENT ---------- */}
-      <Section tone="deep" className="py-11 md:py-14" id="assessment">
-        <Container className="grid items-start gap-10 lg:grid-cols-[0.92fr,1.08fr] lg:gap-14">
-          <div>
-            <Eyebrow>
-              <T id={`${P}.t15`}>Start here</T>
-            </Eyebrow>
-            <H2 className="mt-3">
-              <T id={`${P}.t16`}>Find out where your organisation is exposed</T>
-            </H2>
-            <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
-              <p>
-                <T id={`${P}.t17`}>
-                  Our Reputation Vulnerability Assessment evaluates your organisation across five risk areas: media
-                  readiness, crisis preparedness, stakeholder trust, digital exposure, and governance. It is designed
-                  to give leadership a faster, clearer view of where the next trust problem is most likely to emerge.
-                </T>
-              </p>
-              <p>
-                <T id={`${P}.t18`}>
-                  This is the same framework we use in professional engagements, distilled into a practical
-                  self-assessment you can complete now.
-                </T>
-              </p>
-            </div>
-
-            <div className="mt-8">
-              <Eyebrow>
-                <T id={`${P}.t19`}>What you get</T>
-              </Eyebrow>
-              <div className="mt-4 divide-y divide-[var(--line)] border-y border-line">
-                {[
-                  ["t20", "20 questions", "t21", "A fast, practical assessment designed for leadership teams."],
-                  ["t22", "5 risk areas", "t23", "Media readiness, crisis preparedness, stakeholder trust, digital exposure, and governance."],
-                  ["t24", "Clear next-step view", "t25", "A quicker read on where reputation pressure is most likely to emerge."],
-                ].map(([tid, title, bid, body]) => (
-                  <div key={tid} className="py-4">
-                    <p className="kit-display text-[15px] uppercase">
-                      <T id={`${P}.${tid}`}>{title}</T>
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                      <T id={`${P}.${bid}`}>{body}</T>
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div className="kit-r border border-line bg-card p-6 md:p-8">
-              <ReputationAssessment embedded />
-            </div>
-            <div className="mt-8 px-1">
-              <Eyebrow>
-                <T id={`${P}.t26`}>Next step</T>
-              </Eyebrow>
-              <h3 className="kit-display mt-3 text-[15px] uppercase leading-snug">
-                <T id={`${P}.t27`}>Want to discuss your results?</T>
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                <T id={`${P}.t28`}>
-                  Once you have completed the assessment, our advisers can walk you through your score and what it
-                  means for your organisation in a private, no-obligation conversation.
-                </T>
-              </p>
-              <Link href="/contact" className="btn btn-primary mt-5">
-                <T id={`${P}.t29`}>Book a consultation →</T>
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
       {/* ---------- FRAMEWORK ---------- */}
       <Section tone="base" className="py-11 md:py-14">
         <Container>
@@ -398,18 +320,6 @@ Your reputation is at the core of our communications strategies. This includes u
           </div>
         </Container>
       </Section>
-
-      <InlineEnquirySection
-        copyId={P}
-        title="Concerned about where your organisation is exposed?"
-        body="If your board, executive team, or communications function needs a clearer view of reputation risk, we can help you assess the pressure points before they become a recovery project."
-        bullets={[
-          "Leadership-level reputation risk assessment",
-          "Stakeholder and media exposure review",
-          "Recovery advice for damaged trust environments",
-        ]}
-        defaultMessage="We would like confidential advice on our organisation's reputation risk and next steps."
-      />
 
       <FAQSection
         copyId={P}

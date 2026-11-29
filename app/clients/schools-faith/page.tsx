@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
+import { PageResource } from "@/components/shared/PageResource";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
 import { Container, Eyebrow, H2, Section } from "@/components/altkit/primitives";
@@ -119,8 +118,6 @@ export default function SchoolsFaithPage() {
         eyebrow="Independent schools & faith-based organisations"
         title="School crisis communications that protects students, staff, and the community's trust."
         description="Specialist crisis response, parent communications, and media management for school leaders and faith-based organisations, when pastoral responsibility and strategic communications must work together."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       <PageProofStrip
@@ -246,9 +243,6 @@ export default function SchoolsFaithPage() {
         </Container>
       </Section>
 
-      {/* CRC's approved resources (Lyall, 5 May 2026) have no schools playbook: offer the crisis readiness checklist with its approved wording. */}
-      <LeadMagnetBanner variant="light" magnet="crisisReadinessChecklist" />
-
       {/* ---------- HOW WE SUPPORT ---------- */}
       <Section tone="base" className="py-11 md:py-14">
         <Container>
@@ -296,24 +290,15 @@ export default function SchoolsFaithPage() {
         </Container>
       </Section>
 
-      <InlineEnquirySection
-        copyId={P}
-        title="Need confidential advice for a school or faith-based matter?"
-        body="CRC Public Relations advises school leaders, boards, and faith-based organisations facing parent concern, media attention, governance pressure, or a sensitive incident. If it is urgent, call us now."
-        bullets={[
-          "Parent, staff, and community communication support",
-          "Principal, board, and spokesperson advice",
-          "Urgent incident response and preparedness planning",
-        ]}
-        defaultMessage="We need confidential advice for a school or faith-based communications matter."
-      />
-
       <FAQSection
         copyId={P}
         items={faqs}
         titleText="Common questions from school and faith-based leaders"
         expandable={false}
       />
+
+      {/* One resource, at the end (Lyall, 29 Nov 2026). CRC's approved resources have no schools playbook, so this is the crisis readiness checklist. */}
+      <PageResource magnet="crisisReadinessChecklist" />
 
       <PageClosingCTA
         copyId={P}

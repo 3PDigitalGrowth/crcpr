@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { siteConfig } from "@/config/site";
 import { PageHero } from "@/components/layout/PageHero";
 import { FAQSection } from "@/components/shared/FAQSection";
-import { InlineEnquirySection } from "@/components/shared/InlineEnquirySection";
-import { LeadMagnetBanner } from "@/components/shared/LeadMagnetBanner";
 import { PageClosingCTA } from "@/components/shared/PageClosingCTA";
 import { PageProofStrip } from "@/components/shared/PageProofStrip";
 import { Reveal } from "@/components/altkit/motion";
@@ -96,8 +93,6 @@ export default function ClientsPage() {
         eyebrow="Sector expertise"
         title="Deep expertise across every sector."
         description="We work directly with CEOs, directors, and executives who recognise the value of experienced counsel and treat reputation as a strategic asset."
-        ctaLabel="Book a consultation"
-        ctaHref="/contact"
       />
 
       {/* ---------- THE SECTOR PAGES ---------- */}
@@ -183,25 +178,11 @@ export default function ClientsPage() {
         </Container>
       </Section>
 
-      <LeadMagnetBanner magnet="crisisReadinessChecklist" variant="light" />
-
       <PageProofStrip
         copyId={P}
         variant="navy"
         title="The communications challenge changes by sector. The stakes do not."
         items={[...proofItems]}
-      />
-
-      <InlineEnquirySection
-        copyId={P}
-        title="Need advice tailored to your sector?"
-        body="If your situation is shaped by sector-specific governance, stakeholder, or community pressures, we can help you work out the right starting point and the right communication approach."
-        bullets={[
-          "Sector-aware message and stakeholder strategy",
-          "Direct counsel for high-stakes matters",
-          "Help identifying the right service and first move",
-        ]}
-        defaultMessage="We would like sector-specific communications advice."
       />
 
       <FAQSection
@@ -215,9 +196,6 @@ export default function ClientsPage() {
         copyId={P}
         title="Ready to discuss your communications needs?"
         body="If you are working through a sector-specific issue, an emerging reputation risk, or a pressure point that needs experienced judgment, we can help you work out the right next step."
-        secondaryLabel="Explore My PR Partner"
-        secondaryHref={siteConfig.myPrPartnerUrl}
-        secondaryDescription="CRC Public Relations' training and support platform for communications teams, practitioners, and leaders who want practical guidance between major advisory engagements."
       />
     </>
   );

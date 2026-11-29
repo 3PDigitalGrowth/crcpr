@@ -68,6 +68,9 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
     .map(toCard);
   // Most articles open with their excerpt; only show it in the header when they don't.
   const showExcerpt = !post.content.trim().startsWith(post.excerpt.slice(0, 40));
+  // Live site (Lyall, 29 Nov 2026): an article reads as an article. No download form in
+  // the text, no contact card beside it, no pinned contact bar on phones.
+  const site = id === "site";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -113,7 +116,12 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
       </Section>
 
       <Section tone="base" className="py-14 md:py-20">
-        <Container className="grid gap-10 lg:grid-cols-[190px,minmax(0,1fr),260px] xl:gap-14">
+        <Container
+          className={`grid gap-10 xl:gap-14 ${
+            // Live site: an empty rail the width of the contents list keeps the text column centred.
+            site ? "lg:grid-cols-[190px,minmax(0,1fr),190px]" : "lg:grid-cols-[190px,minmax(0,1fr),260px]"
+          }`}
+        >
           <aside className="hidden lg:block">
             {toc.length >= 2 ? (
               <nav aria-label="In this article" className="sticky top-24">
@@ -137,6 +145,7 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
           <article className="kit-prose mx-auto w-full max-w-[42rem]">
             <MDXRemote source={partOne} components={mdxComponents} />
 
+            {site ? null : (
             <aside className="glass kit-r my-12 p-6 md:p-7" aria-label={magnet.title}>
               <Eyebrow>Free download</Eyebrow>
               <p className="kit-display mt-3 text-[1.35rem] leading-[1.15] !text-[color:var(--fg)]">
@@ -147,11 +156,13 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
                 <LeadMagnetForm magnet={post.magnet} layout="row" submitLabel="Send it to me" />
               </div>
             </aside>
+            )}
 
             <MDXRemote source={partTwo} components={mdxComponents} />
           </article>
 
           {/* Phones and tablets: the adviser card is replaced by a bar pinned to the foot of the screen. */}
+          {site ? null : (
           <div className="tone-base fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t border-line px-4 py-3 shadow-[0_-12px_32px_-18px_rgba(11,18,32,0.35)] lg:hidden">
             <Link href="/contact" className="btn btn-primary flex-1">
               Get in touch
@@ -165,7 +176,9 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
               {siteConfig.phone.display}
             </a>
           </div>
+          )}
 
+          {site ? null : (
           <aside className="hidden lg:block">
             <div className="glass kit-r sticky top-24 p-5">
               <p className="text-sm font-bold">{FOUNDERS.lyall.name}</p>
@@ -180,6 +193,7 @@ export function ArticlePage({ id, slug }: { id: ConceptId; slug: string }) {
               </a>
             </div>
           </aside>
+          )}
         </Container>
       </Section>
 

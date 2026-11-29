@@ -19,12 +19,16 @@ import { formatDate } from "./format";
 import type { A1Card } from "./insights";
 import { Reveal } from "./motion";
 import { Container, Eyebrow, H2, MediaMarquee, Section } from "./primitives";
+import { PageResource } from "@/components/shared/PageResource";
 
 /**
  * Chambers (concept 2): the page is a mounted print inside a frame. Numbered
  * practice stack, editorial ledgers, three photographs in total.
  */
 export function Alt2Home({ posts, base = CONCEPTS.alt2.base }: { posts: A1Card[]; base?: string }) {
+  // Live site (Lyall, 29 Nov 2026): no contact button in the top banner, no photo of
+  // Lyall and Barbara at the top, one free resource at the end. /alt2 keeps what was shown.
+  const site = base === "";
 
   return (
     <>
@@ -47,21 +51,24 @@ export function Alt2Home({ posts, base = CONCEPTS.alt2.base }: { posts: A1Card[]
             <Reveal delay={0.1} className="flex max-w-sm flex-col gap-4 text-[15px] leading-relaxed text-muted lg:pb-1 lg:text-right">
               <p>{HERO.lead}</p>
               <p>{HERO.second}</p>
-              <div className="mt-2 flex flex-wrap gap-3 lg:justify-end">
-                <Link href="/contact" className="btn btn-primary">
-                  Book a consultation
-                </Link>
-              </div>
+              {site ? null : (
+                <div className="mt-2 flex flex-wrap gap-3 lg:justify-end">
+                  <Link href="/contact" className="btn btn-primary">
+                    Book a consultation
+                  </Link>
+                </div>
+              )}
             </Reveal>
           </div>
           <Reveal className="kit-r relative mt-10 aspect-[16/9] overflow-hidden md:aspect-[3/1]">
             <Image
-              src={PHOTOS.foundersOffice}
-              alt={FOUNDERS_ALT}
+              src={site ? PHOTOS.officeBoardroom : PHOTOS.foundersOffice}
+              alt={site ? "The boardroom at the CRC Public Relations office" : FOUNDERS_ALT}
               fill
               priority
+              quality={site ? 85 : undefined}
               sizes="(min-width: 1200px) 1140px, 100vw"
-              className="object-cover object-[50%_30%]"
+              className={site ? "object-cover object-[50%_6%]" : "object-cover object-[50%_30%]"}
             />
           </Reveal>
           <div className="py-10">
@@ -260,6 +267,9 @@ export function Alt2Home({ posts, base = CONCEPTS.alt2.base }: { posts: A1Card[]
           </div>
         </Container>
       </Section>
+
+      {/* ---------- RESOURCE (live site only) ---------- */}
+      {site ? <PageResource magnet="corpCommsChecklist" /> : null}
 
       {/* ---------- INVITATION ---------- */}
       <div className="tone-base px-3 pb-3 md:px-5 md:pb-5">

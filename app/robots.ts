@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/email-preview/", "/plan"],
+      disallow: ["/api/", "/email-preview/", "/plan", "/ai-visibility"],
     },
     sitemap: "https://crcpr.com.au/sitemap.xml",
   };

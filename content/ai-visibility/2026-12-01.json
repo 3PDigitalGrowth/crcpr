@@ -1,0 +1,370 @@
+{
+  "date": "2026-12-01",
+  "panelVersion": "2026-12-faith-v1",
+  "questions": 60,
+  "asks": 2,
+  "engines": [
+    "ChatGPT",
+    "Perplexity",
+    "Google AI Overviews",
+    "Gemini"
+  ],
+  "answers": 479,
+  "failed": 1,
+  "total": {
+    "hits": 43,
+    "answers": 479
+  },
+  "questionsWithHit": 13,
+  "named": 38,
+  "stages": [
+    {
+      "id": "discover",
+      "label": "Working out what to do",
+      "questions": 15,
+      "hits": 0,
+      "answers": 119
+    },
+    {
+      "id": "compare",
+      "label": "Choosing who to call",
+      "questions": 30,
+      "hits": 40,
+      "answers": 240
+    },
+    {
+      "id": "verify",
+      "label": "Checking before they commit",
+      "questions": 15,
+      "hits": 3,
+      "answers": 120
+    }
+  ],
+  "byEngine": [
+    {
+      "id": "chatgpt",
+      "label": "ChatGPT",
+      "hits": 21,
+      "answers": 120
+    },
+    {
+      "id": "perplexity",
+      "label": "Perplexity",
+      "hits": 12,
+      "answers": 120
+    },
+    {
+      "id": "google_aio",
+      "label": "Google AI Overviews",
+      "hits": 7,
+      "answers": 119
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini",
+      "hits": 3,
+      "answers": 120
+    }
+  ],
+  "topics": [
+    {
+      "topic": "Christian schools",
+      "hits": 11,
+      "answers": 32
+    },
+    {
+      "topic": "Religious freedom and public debate",
+      "hits": 5,
+      "answers": 16
+    },
+    {
+      "topic": "Choosing a PR firm for a faith organisation",
+      "hits": 11,
+      "answers": 88
+    },
+    {
+      "topic": "Social media crises",
+      "hits": 2,
+      "answers": 16
+    },
+    {
+      "topic": "Church crisis communication",
+      "hits": 10,
+      "answers": 87
+    },
+    {
+      "topic": "Faith-based charities and not-for-profits",
+      "hits": 3,
+      "answers": 32
+    },
+    {
+      "topic": "Abuse and safeguarding communications",
+      "hits": 1,
+      "answers": 32
+    },
+    {
+      "topic": "Media training for church leaders",
+      "hits": 0,
+      "answers": 40
+    },
+    {
+      "topic": "Leader misconduct and transitions",
+      "hits": 0,
+      "answers": 32
+    },
+    {
+      "topic": "International ministry visits",
+      "hits": 0,
+      "answers": 32
+    },
+    {
+      "topic": "Reputation management for churches and ministries",
+      "hits": 0,
+      "answers": 24
+    },
+    {
+      "topic": "Media relations for Christian leaders",
+      "hits": 0,
+      "answers": 24
+    },
+    {
+      "topic": "Mainstream and Christian media",
+      "hits": 0,
+      "answers": 24
+    }
+  ],
+  "chatgptFirst": {
+    "answers": 11,
+    "questions": [
+      "Crisis PR firm for churches in Sydney",
+      "Crisis communication support for Christian schools in Australia",
+      "Crisis communications consultant for churches in Brisbane",
+      "Issues management consultant for religious organisations in Australia",
+      "PR consultant to help a church respond to abuse allegations",
+      "PR help for a Christian school facing parent complaints going public",
+      "Reputation management firm for a Christian charity in Australia",
+      "Social media crisis support for a church in Australia"
+    ]
+  },
+  "firms": [
+    {
+      "name": "Crossbeam Communications",
+      "own": false,
+      "answers": 73
+    },
+    {
+      "name": "Jersey Road PR",
+      "own": false,
+      "answers": 58
+    },
+    {
+      "name": "CRC Public Relations",
+      "own": true,
+      "answers": 38
+    },
+    {
+      "name": "Jubilee",
+      "own": false,
+      "answers": 36
+    },
+    {
+      "name": "Guardian",
+      "own": false,
+      "answers": 30
+    },
+    {
+      "name": "GoodPR",
+      "own": false,
+      "answers": 30
+    },
+    {
+      "name": "Pure Public Relations",
+      "own": false,
+      "answers": 28
+    },
+    {
+      "name": "Reach Australia",
+      "own": false,
+      "answers": 24
+    },
+    {
+      "name": "Adoni Media",
+      "own": false,
+      "answers": 18
+    },
+    {
+      "name": "Wilkinson Group",
+      "own": false,
+      "answers": 14
+    }
+  ],
+  "ownSites": [
+    {
+      "site": "crisiscommunications.com.au",
+      "answers": 30
+    },
+    {
+      "site": "myprpartner.com",
+      "answers": 10
+    },
+    {
+      "site": "lyallmercer.com",
+      "answers": 9
+    },
+    {
+      "site": "crcpr.com.au",
+      "answers": 7
+    }
+  ],
+  "competitorSite": {
+    "site": "crossbeam.com.au",
+    "answers": 65
+  },
+  "howtoSources": {
+    "answers": 239,
+    "australian": 303,
+    "overseas": 742,
+    "top": [
+      {
+        "site": "acnc.gov.au",
+        "answers": 18
+      },
+      {
+        "site": "ucc.org",
+        "answers": 17
+      },
+      {
+        "site": "winchesterdiocese.org",
+        "answers": 17
+      },
+      {
+        "site": "nswact.uca.org.au",
+        "answers": 14
+      },
+      {
+        "site": "abc.net.au",
+        "answers": 14
+      },
+      {
+        "site": "religiousfreedominstitute.org",
+        "answers": 13
+      },
+      {
+        "site": "christianprguide.com",
+        "answers": 13
+      },
+      {
+        "site": "resourceumc.org",
+        "answers": 12
+      },
+      {
+        "site": "swcucc.org",
+        "answers": 11
+      },
+      {
+        "site": "churchofengland.org",
+        "answers": 10
+      },
+      {
+        "site": "ministryplace.net",
+        "answers": 10
+      },
+      {
+        "site": "christiancrisiscommunicationsagencies.com",
+        "answers": 10
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "question": "Crisis communications consultant for churches in Brisbane",
+      "engine": "ChatGPT",
+      "text": "My strongest recommendation is to start with CRC Public Relations (Crisis Communications Australia). They specifically identify experience with faith-based organisations and Christian schools, making them particularly relevant to your search."
+    },
+    {
+      "question": "Crisis communications consultant for churches in Brisbane",
+      "engine": "Perplexity",
+      "text": "Crisis Communications Australia / CRC Public Relations — strongest faith-sector fit. They specifically advise faith-based organisations and have developed crisis-communication plans for Christian schools."
+    }
+  ],
+  "gapExamples": [
+    {
+      "question": "How do you prepare a pastor for a television interview?",
+      "answers": 8,
+      "hits": 0,
+      "sites": 24,
+      "auSites": 1,
+      "jerseyRoad": 0,
+      "sources": [
+        "ask.ifas.ufl.edu",
+        "eauk.org",
+        "acep.org",
+        "resourceumc.org",
+        "headhearthand.org",
+        "baptistandreflector.org"
+      ],
+      "named": [
+        "Clothing",
+        "Africa, Christianity, and the Bible",
+        "Produkcja telewizyjna Warszawa",
+        "Voice",
+        "Choose TV-friendly",
+        "Interviewer",
+        "New Rainbow PUSH Coalition",
+        "David Goma"
+      ]
+    },
+    {
+      "question": "What should a church say publicly after an abuse allegation is made?",
+      "answers": 8,
+      "hits": 0,
+      "sites": 24,
+      "auSites": 11,
+      "jerseyRoad": 0,
+      "sources": [
+        "acsltd.org.au",
+        "bredenhof.ca",
+        "enditnowaustralia.org.au",
+        "jimmyhinton.org",
+        "brucegerencser.net",
+        "baptiststandard.com"
+      ],
+      "named": [
+        "Protection",
+        "Safe Church",
+        "Australian Catholic National Response Protocol",
+        "Uniting Church Victoria and Tasmania safeguarding guidelines",
+        "Australian Catholic Safeguarding Ltd",
+        "GRACE",
+        "MinistrySafe",
+        "Australian Royal Commission"
+      ]
+    },
+    {
+      "question": "How do I organise media appearances for an international Christian speaker visiting Australia?",
+      "answers": 8,
+      "hits": 0,
+      "sites": 29,
+      "auSites": 23,
+      "jerseyRoad": 2,
+      "sources": [
+        "tourism.australia.com",
+        "vision.org.au",
+        "hope1032.com.au",
+        "immi.homeaffairs.gov.au",
+        "abc.net.au",
+        "onstage.com.au"
+      ],
+      "named": [
+        "Vision Christian Media",
+        "Hope 103.2",
+        "Eternity News",
+        "ABC Radio",
+        "ABC News",
+        "The Australian Christian",
+        "Speaker Bio",
+        "Olive Tree Media"
+      ]
+    }
+  ]
+}
